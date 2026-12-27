@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAGE // AUTO — Global Car Encyclopedia &amp; 3D Automotive Sanctuary</title>
+  <meta name="description" content="Explore 100+ iconic, modern, electric, JDM, hypercar, SUV, and classic cars with complete technical specs, smooth 3D WebGL animations, side-by-side comparison, and a live global vehicle registry." />
+
+  <!-- LinkedIn / Open Graph Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arshadalishaik001-lab.github.io/kage-auto-codex/" />
+  <meta property="og:title" content="KAGE // AUTO — Global Car Encyclopedia" />
+  <meta property="og:description" content="Smooth scroll-driven 3D WebGL automotive experience featuring full specs for 138+ iconic cars worldwide, side-by-side comparison, live NHTSA make/model lookup & VIN decoder." />
+  <meta property="og:image" content="https://arshadalishaik001-lab.github.io/kage-auto-codex/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KAGE // AUTO — Global Car Encyclopedia" />
+  <meta name="twitter:description" content="Smooth 3D WebGL global car encyclopedia with complete specs, side-by-side comparisons, and live VIN decoding." />
+  <meta name="twitter:image" content="https://arshadalishaik001-lab.github.io/kage-auto-codex/assets/og-preview.png" />
+  <meta name="theme-color" content="#050507" />
+
+  <!-- Onest Typography (exact match to KageLandingPage configuration) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll-Driven 3D WebGL Sanctuary Backdrop -->
+  <div class="shader-frame" aria-hidden="true">
+    <canvas id="kage-canvas"></canvas>
+  </div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <div class="site-shell">
+    <!-- Navigation -->
+    <header class="site-nav" id="site-nav">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark">影</span>
+          <span>KAGE<span class="brand-slash">//</span>AUTO</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#spotlight">Spotlight</a>
+          <a href="#encyclopedia">Encyclopedia</a>
+          <a href="#registry">Global Registry</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-compare">
+            Compare <span class="compare-pill-count" id="nav-compare-count">0</span>
+          </button>
+          <a href="#encyclopedia" class="btn btn-primary btn-sm">Explore Cars</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="reveal visible">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              Interactive 3D Automotive Archive
+            </div>
+            <h1 class="hero-title">
+              Every machine.<br />Every detail.<span class="kanji-ghost">影</span>
+            </h1>
+            <p class="hero-sub">
+              A kinetic obsidian-and-crimson sanctuary cataloging hypercars, supercars, JDM legends, EVs, muscle icons, SUVs, everyday favorites, and classics — paired with live worldwide make, model &amp; VIN lookup.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#encyclopedia" class="btn btn-primary">Browse Full Codex →</a>
+              <a href="#registry" class="btn btn-ghost">Live Global Registry</a>
+            </div>
+          </div>
+
+          <div class="hero-metrics reveal visible reveal-delay-1" aria-label="Database highlights">
+            <div class="metric-cell">
+              <div class="metric-value" id="metric-total-cars" data-counter data-target="138" data-suffix="+">138<span>+</span></div>
+              <div class="metric-label">Curated Flagships</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-value" id="metric-total-makes" data-counter data-target="58" data-suffix="+">58<span>+</span></div>
+              <div class="metric-label">Automakers</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-value" id="metric-top-speed" data-counter data-target="531" data-suffix=" km/h">531<span> km/h</span></div>
+              <div class="metric-label">Peak Vmax Listed</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-value" id="metric-max-hp" data-counter data-target="2011" data-suffix=" hp">2,011<span> hp</span></div>
+              <div class="metric-label">Highest Output</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll</span>
+          <span class="scroll-line"></span>
+        </div>
+      </section>
+
+      <!-- Infinite Automaker Marquee -->
+      <div class="brand-marquee" aria-label="Featured automakers">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+
+      <!-- Featured Spotlight Deck -->
+      <section class="section" id="spotlight">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Curated Icons</div>
+              <h2 class="section-heading" style="margin-top:12px;">Six machines that<br />define speed.</h2>
+            </div>
+            <p class="section-lead">
+              Click any vehicle to open its full engineering dossier, powertrain specifications, dimensions, estimated USD/INR pricing, and instant comparison tools.
+            </p>
+          </div>
+          <div class="spotlight-grid" id="spotlight-grid"></div>
+        </div>
+      </section>
+
+      <!-- Full Encyclopedia Section -->
+      <section class="section" id="encyclopedia">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Complete Spec Index</div>
+              <h2 class="section-heading" style="margin-top:12px;">The Car Encyclopedia</h2>
+            </div>
+            <p class="section-lead">
+              Filter by body class, automaker, powertrain, or keyword. Tap <strong>+</strong> on any card to compare up to 4 cars side-by-side with animated performance bars.
+            </p>
+          </div>
+
+          <div class="controls-panel reveal">
+            <div class="controls-top">
+              <div class="input-wrap search-span">
+                <span class="input-icon">⌕</span>
+                <input type="search" id="filter-search" class="field field-search" placeholder="Search make, model, engine, country (e.g. V12, Porsche, Electric, India)…" />
+              </div>
+              <select id="filter-make" class="field" aria-label="Filter by make"></select>
+              <select id="filter-fuel" class="field" aria-label="Filter by powertrain"></select>
+              <select id="filter-sort" class="field" aria-label="Sort cars">
+                <option value="hp-desc">Sort: Highest HP</option>
+                <option value="speed-desc">Sort: Top Speed</option>
+                <option value="accel-asc">Sort: Quickest 0–100</option>
+                <option value="pw-desc">Sort: Power / Weight</option>
+                <option value="year-desc">Sort: Newest First</option>
+                <option value="price-asc">Sort: Price Low → High</option>
+                <option value="price-desc">Sort: Price High → Low</option>
+                <option value="name-asc">Sort: Alphabetical</option>
+              </select>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-filters">Reset</button>
+            </div>
+            <div class="chips-row" id="category-chips" role="group" aria-label="Category filter"></div>
+          </div>
+
+          <div class="results-bar">
+            <span id="results-count">Loading archive…</span>
+            <span>Real photos auto-enrich via Wikipedia when online</span>
+          </div>
+
+          <div class="car-grid" id="car-grid"></div>
+
+          <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+            <button type="button" class="btn btn-ghost" id="btn-load-more">Load more cars</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Global Vehicle Registry (NHTSA vPIC API) -->
+      <section class="section" id="registry">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Live Worldwide Lookup</div>
+              <h2 class="section-heading" style="margin-top:12px;">Global Vehicle Registry</h2>
+            </div>
+            <p class="section-lead">
+              Need a model not listed in our flagship index? Query thousands of officially registered makes, models (1981–2026), and 17-digit VINs directly from the free public NHTSA vPIC database.
+            </p>
+          </div>
+
+          <div class="registry-card reveal">
+            <div class="registry-tabs" role="tablist">
+              <button type="button" class="registry-tab active" data-tab="makes" role="tab">Make &amp; Year Lookup</button>
+              <button type="button" class="registry-tab" data-tab="vin" role="tab">17-Digit VIN Decoder</button>
+            </div>
+
+            <!-- Tab 1: Make & Year -->
+            <div id="panel-makes">
+              <div class="registry-controls">
+                <input type="text" id="registry-make" class="field" placeholder="Enter any make (e.g. Toyota, BMW, Honda, Ferrari, Ford, Audi)" value="Porsche" />
+                <select id="registry-year" class="field" aria-label="Model year"></select>
+                <button type="button" class="btn btn-primary" id="btn-registry-search">Search Models</button>
+              </div>
+              <div class="chips-row" style="margin-bottom:18px;">
+                <span style="font-size:12px;color:var(--ink-faint);margin-right:4px;">Quick search:</span>
+                <button type="button" class="chip" data-quick-make="Ferrari">Ferrari</button>
+                <button type="button" class="chip" data-quick-make="Toyota">Toyota</button>
+                <button type="button" class="chip" data-quick-make="BMW">BMW</button>
+                <button type="button" class="chip" data-quick-make="Lamborghini">Lamborghini</button>
+                <button type="button" class="chip" data-quick-make="Mercedes-Benz">Mercedes-Benz</button>
+                <button type="button" class="chip" data-quick-make="Ford">Ford</button>
+                <button type="button" class="chip" data-quick-make="Honda">Honda</button>
+                <button type="button" class="chip" data-quick-make="Tesla">Tesla</button>
+              </div>
+              <div class="registry-status" id="registry-status">Select a make and year above to pull live registered models.</div>
+              <div class="registry-grid" id="registry-grid"></div>
+            </div>
+
+            <!-- Tab 2: VIN Decoder -->
+            <div id="panel-vin" style="display:none;">
+              <div class="vin-controls">
+                <input type="text" id="vin-input" class="field" maxlength="17" placeholder="Enter a 17-character VIN (e.g. WP0AB2A99PS220123)" />
+                <button type="button" class="btn btn-primary" id="btn-vin-decode">Decode VIN</button>
+              </div>
+              <div style="margin-bottom:16px;">
+                <button type="button" class="chip" id="btn-vin-sample">Try sample VIN</button>
+              </div>
+              <div class="registry-status" id="vin-status">Decode official factory build specs for any registered VIN.</div>
+              <div class="vin-result-grid" id="vin-results"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#top" class="brand">
+              <span class="brand-mark">影</span>
+              <span>KAGE<span class="brand-slash">//</span>AUTO</span>
+            </a>
+            <p class="section-lead" style="margin-top:16px;font-size:15px;">
+              Built around the Onest typography, #e0231c crimson palette, and atmospheric 3D minimalist language of <code>@designcodeio/threeui</code>'s <em>KageLandingPage</em>.
+            </p>
+          </div>
+          <div>
+            <div class="footer-title">Navigate</div>
+            <div class="footer-links">
+              <a href="#spotlight">Spotlight Icons</a>
+              <a href="#encyclopedia">Full Car Encyclopedia</a>
+              <a href="#registry">Global Vehicle Registry</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-title">Share</div>
+            <div class="footer-links">
+              <button type="button" id="btn-copy-linkedin">Copy LinkedIn Post Draft</button>
+              <a href="https://vpic.nhtsa.dot.gov/api/" target="_blank" rel="noopener">Data: NHTSA vPIC API</a>
+              <a href="https://threeui.com" target="_blank" rel="noopener">Design Inspiration: ThreeUI Kage</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 KAGE // AUTO — Curated specifications for reference &amp; enthusiast exploration.</span>
+          <span>Smooth WebGL · Zero Build Step · Ready for Global Deployment</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Compare Dock -->
+  <div class="compare-dock" id="compare-dock" role="region" aria-label="Comparison bar">
+    <div class="dock-chips" id="dock-chips"></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="btn btn-primary btn-sm" id="dock-compare-btn">Compare Now</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="dock-clear-btn">Clear</button>
+    </div>
+  </div>
+
+  <!-- Car Spec Sheet Modal -->
+  <div class="modal-backdrop" id="spec-modal" role="dialog" aria-modal="true" aria-label="Car specifications">
+    <div class="modal-dialog" id="spec-modal-content"></div>
+  </div>
+
+  <!-- Performance Comparison Modal -->
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-label="Car comparison">
+    <div class="modal-dialog" id="compare-modal-content"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+  <script src="data/cars.js" defer></script>
+  <script src="silhouettes.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
